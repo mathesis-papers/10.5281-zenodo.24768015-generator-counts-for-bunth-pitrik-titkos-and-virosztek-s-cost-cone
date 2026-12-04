@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Generator counts for Bunth, Pitrik, Titkos and Virosztek's cost-cone conjecture: beyond the anonymous proof},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Finite-spectrum quantum transport; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cp}{\mathcal C}
+\newcommand{\R}{\mathbb R}
+
+\title{Generator counts for Bunth, Pitrik, Titkos and Virosztek's cost-cone conjecture: beyond the anonymous proof}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an alternative to the anonymous proof of exponent monotonicity
+\cite[Theorem~2.1, November 2026]{overlap} for Conjecture~9, equation~(48),
+in Section~4 of Bunth, Pitrik, Titkos and Virosztek (arXiv:2501.08066v3)\,\cite{BPTV}.
+Our finite-exponent argument reduces a phase-averaged sine integral to at
+most $\binom n2$ observables for an $n$-point spectrum. We show that
+$n-1$ observables are necessary for $0<p<2$ at target exponent $4$, and
+that two are necessary and sufficient for every finite $0<p<q$ when
+$n=3$. These give partial answers to the anonymous manuscript's
+minimum-generator question. A Lean theorem gives the finite-order
+inclusion for algebraic tensor costs.
+\end{abstract}
+
+\section{Cost cones and exponent transfer}
+Let $H$ be a complex Hilbert space, and let $H^*$ denote its Hilbert dual.
+For a bounded selfadjoint observable $A=\sum_{i=1}^n \lambda_i P_i$ with
+distinct real eigenvalues and spectral projections $P_i$, the single
+observable cost on $H\otimes H^*$ is
+\[
+G_p(A)=\sum_{i,j=1}^n|\lambda_i-\lambda_j|^p P_i\otimes P_j^T,
+\qquad p>0,
+\]
+where $T$ denotes transposition on the dual and the Hilbert tensor product
+is understood. For arbitrary bounded selfadjoint $B$ write
+$G_p(B)=|B\otimes I-I\otimes B^T|^p$; this agrees with the formula above
+when $B$ has finite spectrum. The cone $\Cp_p(H)$ consists of finite sums of
+finite-spectrum costs,
+including zero; nonnegative weights can be absorbed by multiplying the
+observable by the corresponding $p$th root. This is the spectral form of
+\cite[eqs.~(21), (22), (27)]{BPTV}.
+
+The finite-order inclusion, including the bound below on the number of
+replacement observables, also appears in \cite[Theorem~2.1]{overlap}.
+Both arguments use a real Fourier representation of the snowflake
+distance \cite[Lemma~3.1]{overlap}. The classical embedding results of
+Bretagnolle, Dacunha-Castelle and Krivine \cite{BDCK} and the explicit
+Fourier embedding in Mendel and Naor \cite[Remark~5.10]{MN} give the
+metric background. The anonymous manuscript uses the compact
+normalized set of all generator arrays; here the finite replacement is
+obtained by applying Bayer--Teichmann's moment theorem to the normalized
+integrand. Neither limiting sums nor closure of the cost cone are needed.
+
+\begin{theorem}\label{thm:main}
+For any complex Hilbert space $H$ and $0<p\le q<\infty$ one has
+$\Cp_p(H)\subseteq\Cp_q(H)$. If $p<q$ and $A$ has $n$ spectral values,
+then $G_p(A)=\sum_{\ell=1}^m G_q(B_\ell)$ with $m\le\binom{n}{2}$,
+where each $B_\ell$ is a real function of $A$.
+\end{theorem}
+
+\begin{proof}
+For $p=q$ the cones coincide. For $p<q$, the scalar argument below gives
+real arrays $(v_{\ell i})_{i=1}^n$ with $m\le\binom n2$ and
+\begin{equation}\label{eq:dist}
+|\lambda_i-\lambda_j|^p=\sum_{\ell=1}^m |v_{\ell i}-v_{\ell j}|^q.
+\end{equation}
+Put $B_\ell=\sum_i v_{\ell i}P_i$. Its spectral projection at the
+value $b$ is the sum of all $P_i$ with $v_{\ell i}=b$; expanding the
+two factors of each tensor block therefore gives
+$G_q(B_\ell)=\sum_{i,j}|v_{\ell i}-v_{\ell j}|^qP_i\otimes P_j^T$,
+even if some values coalesce. Sum over $\ell$ and use \eqref{eq:dist}.
+For a finite family, replace its summands separately.
+\end{proof}
+
+\section{From the sine integral to finitely many arrays}
+Assume $0<p<q<\infty$. For $x,y\in\R$, put $d=|x-y|$ and let
+$C_q=\int_0^{2\pi}|\cos\theta|^q\,d\theta$. The sine subtraction
+formula and invariance of a full-period integral under translation give
+\[
+\int_0^{2\pi}|\sin(tx+\theta)-\sin(ty+\theta)|^q\,d\theta
+  =2^q C_q|\sin(td/2)|^q.
+\]
+Set $M_{p,q}=\int_0^\infty |\sin u|^q u^{-1-p}\,du$.
+It is finite since the integrand is at most $u^{q-p-1}$ for
+$u\le1$ and at most $u^{-1-p}$ for $u\ge1$. It is positive because
+$\sin u$ is nonzero on $(0,1)$. Also $C_q>0$. Integrating the last
+display against $t^{-1-p}\,dt$ and substituting $u=td/2$ gives
+\begin{equation}\label{eq:fourier}
+\int_0^\infty\int_0^{2\pi}|\sin(tx+\theta)-\sin(ty+\theta)|^q
+\,d\theta\,\frac{dt}{t^{1+p}}
+=K_{p,q}|x-y|^p,\qquad K_{p,q}=2^{q-p} C_q M_{p,q}.
+\end{equation}
+If $x=y$, both sides vanish. Nonnegativity and the finite right-hand
+side justify the product integral, including when $q<1$.
+
+Let $N=\binom n2$ and take the $N$ coordinates indexed by $i<j$.
+For $a=(t,\theta)$ and $z_i(a)=\sin(t\lambda_i+\theta)$ put
+$F_{ij}(a)=|z_i(a)-z_j(a)|^q$ and
+$d\mu=K_{p,q}^{-1}t^{-1-p}\,dt\,d\theta$ on
+$(0,\infty)\times(0,2\pi]$. By \eqref{eq:fourier},
+$\int F\,d\mu$ is the vector of $p$-powers of the pair distances.
+Set $s=\sum_{i<j}F_{ij}$. If $\int s\,d\mu=0$, the target is
+zero, so the empty sum suffices (in particular for $n\le1$).
+Otherwise $d\nu=s\,d\mu$ is a finite measure and gives zero mass
+to $s=0$. On $s>0$, $g=F/s$ is bounded, and
+$\int g\,d\nu=\int F\,d\mu$. Apply the conic moment theorem
+\cite[Corollary~2]{BT} to $g$ on $s>0$, in $\R^N$. Its $N$
+integrable coordinates give $m\le N$ points $a_\ell$ and positive
+coefficients $w_\ell$ with $\int F\,d\mu=\sum_\ell w_\ell g(a_\ell)$.
+Thus $v_{\ell i}=(w_\ell/s(a_\ell))^{1/q}z_i(a_\ell)$ gives
+\eqref{eq:dist} for $i<j$. Symmetry and vanishing diagonals extend
+the identity to every ordered pair.
+
+\section{Minimum generator counts}
+Section~11, problem~(3) of \cite{overlap} asks for the minimum number of
+$q$-observables when $p<q$. The following lower bound at $q=4$ and exact
+count for three levels give partial answers.
+\begin{proposition}\label{prop:quartic}
+Let $A$ be bounded and selfadjoint with $n\ge2$ distinct spectral values.
+In a representation $G_p(A)=\sum_{\ell=1}^m G_q(B_\ell)$ with bounded
+selfadjoint $B_\ell$:
+\begin{enumerate}
+\item For $0<p<2$ and $q=4$ one needs $m\ge n-1$.
+\item For $n=3$ and any finite $0<p<q$ the minimum is two.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+First use the kernel argument of \cite[Lemma~7 and Remark~8]{BPTV}
+and \cite[Lemma~4.2]{overlap}.
+For a unit vector $u$ in one eigenspace of $A$, let $u^*$ be its Riesz
+dual vector. The tensor $u\otimes u^*$ is killed by $G_p(A)$, hence by
+every positive summand in the representation. The kernel of a bounded
+selfadjoint operator equals the kernel of its absolute value to any
+positive power. Thus
+$B_\ell u\otimes u^*=u\otimes (B_\ell u)^*$, so projecting the first
+factor onto $u^\perp$ shows that $B_\ell u$ is proportional to $u$.
+Applying this to all unit vectors in the eigenspace, including normalized
+sums of independent vectors, shows that $B_\ell$ is scalar on that
+eigenspace, so $B_\ell=\sum_i b_{\ell i}P_i$. Restricting to the nonzero
+blocks $P_i\otimes P_j^T$ gives the scalar representation \eqref{eq:dist}.
+
+For (1), Schoenberg's negative-type argument \cite{Schoenberg} gives
+a strict inequality for the matrix $D_{ij}=|\lambda_i-\lambda_j|^p$ on
+nonzero real vectors $z$ with $\sum_i z_i=0$:
+\[
+z^T D z=-c_p\int_0^\infty\left|\sum_i z_i e^{it\lambda_i}\right|^2
+                   \frac{dt}{t^{1+p}}<0,\qquad c_p>0.
+\]
+Indeed, $|x|^p=c_p\int_0^\infty(1-\cos(tx))t^{-1-p}\,dt$ by scaling
+and the quadratic zero at $t=0$; the constant is the reciprocal of the
+integral at $x=1$. The exponential sum cannot vanish identically: its
+derivatives of orders $0$ through $n-1$ at zero give an invertible
+Vandermonde system for $z$. See \cite[Proposition~10.1]{overlap}.
+
+If $m<n-1$, choose a nonzero real $z$ orthogonal to the all-ones vector
+and every $b_\ell=(b_{\ell i})_{i=1}^n$. The quartic binomial expansion gives
+\[
+\sum_{i,j}z_i z_j |b_{\ell i}-b_{\ell j}|^4
+   =6\left(\sum_i z_i b_{\ell i}^2\right)^2\ge0.
+\]
+Summation contradicts $z^T D z<0$.
+
+For (2), let $a,b>0$ be the two consecutive gaps of the ordered spectrum.
+Set $r=a^{p/q}$, $s=b^{p/q}$ and $t=(a+b)^{p/q}$. Then
+$|r-s|<t<r+s$ by strict subadditivity of the power $p/q\in(0,1)$.
+A single real coordinate cannot realize these three distances: the
+largest distance among three real points is the sum of the other two.
+For two coordinates, put the middle point at $(0,0)$ and the first at
+$(r,0)$. For the last point take $(u,(s^q-|u|^q)^{1/q})$ with
+$-s\le u\le s$. Its sum of $q$th powers of coordinate differences
+from the middle point is $s^q$. From the first point that sum is
+$|r-u|^q+s^q-|u|^q$, continuous with endpoint values $(r+s)^q$ and
+$|r-s|^q$. It equals $t^q$ for some $u$ by the intermediate value
+theorem. The two coordinates give two functions of $A$ by the
+construction in Theorem~\ref{thm:main}.
+\end{proof}
+
+For comparison, at target exponent $2$ the exact minimum is $n-1$
+\cite[Proposition~10.1]{overlap}: the centered Gram matrix of $D$ has
+rank $n-1$ by the strict inequality above. Factoring it gives a
+squared-distance representation in $n-1$ coordinates, and any such
+representation requires at least that many coordinates by the same rank test.
+At $q=4$ and $0<p<2$, attainment of the $n-1$ bound holds for two
+levels by scaling and for three by Proposition~\ref{prop:quartic}(2).
+Attainment for general $n\ge4$ is not determined here.
+
+\begin{corollary}\label{cor:compact}
+For $0<p<2$ the compact diagonal operator $Ae_j=j^{-1}e_j$ on
+$\ell^2(\mathbb N)$ has a cost $|A\otimes I-I\otimes A^T|^p$ in the
+operator-norm closure of $\Cp_4$, but that cost is not a finite sum of
+quartic costs even of arbitrary bounded selfadjoint observables.
+\end{corollary}
+This is the quartic version of the quadratic example in
+\cite[Example~10.2]{overlap}: the diagonal operator and the argument by
+restriction and truncation are the same, with the quartic lower bound
+in place of the quadratic rank count.
+\begin{proof}
+Truncate $A$ to its first $N$ diagonal entries. The truncations converge
+in norm, so their $p$-costs converge in norm by continuity of functional
+calculus for $x\mapsto |x|^p$ on a common bounded interval; each cost
+belongs to $\Cp_4$ by Theorem~\ref{thm:main}. In an exact sum, the same
+positivity argument as in Proposition~\ref{prop:quartic} forces every
+$e_j$ to be an eigenvector of every summand's observable. On the first
+$N$ eigenvectors the proposed sum would thus require at least $N-1$
+summands, for every $N$.
+\end{proof}
+
+\section{Consequences for the posing paper}
+\begin{corollary}\label{cor:hierarchy}
+The cones at finite exponents coincide for $0<p\le1$. For $0<p<q<\infty$
+with $q>1$ on separable spaces of dimension at least three, inclusion is
+strict. All finite-order cones coincide in dimension at most two.
+For separable $H$ one also has $\Cp_p(H)\subseteq\Cp_\infty(H)$ for every
+finite $p>0$, with the limit cone defined in \cite[eq.~(28)]{BPTV}.
+\end{corollary}
+\begin{proof}
+For an ordered spectrum, $|\lambda_i-\lambda_j|$ sums the gaps between
+consecutive eigenvalues separating $i$ from $j$. Each gap therefore
+multiplies the cost of the projection onto the upper part of its cut.
+Projection costs are independent of exponent, so
+$\Cp_1(H)\subseteq\Cp_p(H)$ as in \cite[Proposition~4]{BPTV}.
+The theorem gives the reverse inclusion for $p\le1$, yielding
+the equality in their equation~(49).
+The proper inclusions for $q>\max(1,p)$ on separable spaces of dimension
+at least three follow by combining the theorem with \cite[Proposition~13]{BPTV}.
+In dimension at most two, each nonzero single-observable cost is a
+multiple of a projection cost, and projection costs are independent of
+exponent. The finite hierarchy also appears in \cite[Corollary~4.3]{overlap}.
+In particular, $\Cp_2(\mathbb C^3)\subsetneq\Cp_3(\mathbb C^3)$, and
+$\Cp_p(\mathbb C^4)\subseteq\Cp_q(\mathbb C^4)$ when $0<p\le1$ and
+$p\le q<\infty$.
+The $q=\infty$ inclusion was proved in \cite[Proposition~15]{BPTV}.
+It also follows here: a fixed $G\in\Cp_p(H)$ belongs to every finite
+$\Cp_r(H)$ with $r\ge p$, so in the operator-norm limit defining
+equation~(28) the approximating cost can be $G$ itself.
+\end{proof}
+
+\begin{corollary}\label{cor:centered}
+For $0<p\le2$ and every finite family of bounded finite-spectrum
+observables on a separable $H$, the centered cost in equation~(25) of
+\cite{BPTV} is nonnegative for every pair of states.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:main} writes the entire cost operator as a finite sum of
+quadratic costs. Minimizing the same operator over the same couplings
+gives identical values for the mixed pair and both self-pairs.
+The quadratic nonnegativity theorem \cite[Theorem~1 and Corollary~1]{DPT}
+therefore gives the inequality following (50) in \cite{BPTV}, with the
+trace expression in (26). This also appears in
+\cite[Corollary~5.1]{overlap}. The quadratic triangle inequality has a
+separate proof for all states \cite[Corollary~2.14]{Wirth}; the usual
+triangle inequality can fail for $p<2$ \cite[Proposition~19]{BPTV}.
+\end{proof}
+
+\section{Formal scope}
+
+The Lean declaration \texttt{CostConeMonotonicity.result} in
+\href{https://github.com/the-omega-institute/trureturing/blob/ce1e707a1a9f943e921e27e2ea055dcc834d8f20/D5/S3/Quantum/QuantumChannels/CostConeMonotonicity/Monotonicity.lean\#L605}{\texttt{Monotonicity.lean}}
+proves the finite-order inclusion for algebraic tensors of bounded
+operators, with no dimension or separability assumption. The linear map
+on elementary tensors $X\otimes Y\mapsto X\otimes Y^T$ into operators on
+$H\otimes H^*$ gives the cost convention used here. The generator counts,
+the compact diagonal example,
+the translation to dual-space operators, the hierarchy and limit argument,
+and the nonnegativity consequence are written or cited mathematical arguments.
+
+\begin{thebibliography}{9}
+\bibitem{BPTV} G. Bunth, J. Pitrik, T. Titkos, and D. Virosztek,
+\emph{Wasserstein distances and divergences of order $p$ by quantum channels},
+\href{https://arxiv.org/abs/2501.08066v3}{arXiv:2501.08066v3} (27 April 2026;
+first posted 14 January 2025).
+\bibitem{BDCK} J. Bretagnolle, D. Dacunha-Castelle, and J.-L. Krivine,
+\emph{Lois stables et espaces $L^p$}, Ann. Inst. H. Poincar\'e Sect. B
+\textbf{2} (1966), 231--259.
+\href{https://www.numdam.org/item/AIHPB_1966__2_3_231_0/}{Numdam: AIHPB\_1966\_\_2\_3\_231\_0}.
+\bibitem{MN} M. Mendel and A. Naor,
+\emph{Euclidean quotients of finite metric spaces}, Adv. Math.
+\textbf{189} (2004), 451--494.
+\href{https://doi.org/10.1016/j.aim.2003.12.001}{doi:10.1016/j.aim.2003.12.001}.
+\bibitem{BT} C. Bayer and J. Teichmann,
+\emph{The proof of Tchakaloff's theorem}, Proc. Amer. Math. Soc.
+\textbf{134} (2006), 3035--3040.
+\href{https://doi.org/10.1090/S0002-9939-06-08249-9}{doi:10.1090/S0002-9939-06-08249-9}.
+\bibitem{overlap} Anonymous,
+\emph{Quantum transport cost cones: exponent monotonicity, sharp
+operator-norm approximation and the sign of the centred cost},
+version 0.1.0-candidate, 15 November 2026.
+\href{https://doi.org/10.5281/zenodo.24261889}{doi:10.5281/zenodo.24261889}.
+\bibitem{Schoenberg} I. J. Schoenberg,
+\emph{Metric spaces and positive definite functions}, Trans. Amer. Math. Soc.
+\textbf{44} (1938), 522--536.
+\href{https://doi.org/10.1090/S0002-9947-1938-1501980-0}{doi:10.1090/S0002-9947-1938-1501980-0}.
+\bibitem{DPT} G. De Palma and D. Trevisan,
+\emph{Quantum optimal transport with quantum channels}, Ann. Henri Poincar\'e
+\textbf{22} (2021), 3199--3234.
+\href{https://doi.org/10.1007/s00023-021-01042-3}{doi:10.1007/s00023-021-01042-3}.
+\bibitem{Wirth} M. Wirth, \emph{Triangle inequality for a quantum Wasserstein divergence},
+\href{https://arxiv.org/abs/2511.20450}{arXiv:2511.20450} (25 November 2025).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

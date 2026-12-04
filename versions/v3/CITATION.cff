@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Generator counts for Bunth, Pitrik, Titkos and Virosztek's cost-cone conjecture: beyond the anonymous proof"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-04"
+version: "3"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/bunth-pitrik-titkos-virosztek-2025-cost-cone-monotonicity?version=3"
+license: "CC-BY-4.0"

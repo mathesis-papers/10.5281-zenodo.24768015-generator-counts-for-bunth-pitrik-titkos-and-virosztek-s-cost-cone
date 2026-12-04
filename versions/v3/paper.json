@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 79472,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "2a9012b4dc5f296c55027ef32db47ea3c5d39fe96cad3827ec5e9deccf49f57f",
+      "sha256": "2a9012b4dc5f296c55027ef32db47ea3c5d39fe96cad3827ec5e9deccf49f57f"
+    },
+    "source": {
+      "bytes": 8560,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "89d9b5faafaaa38fc403eeba7a494d07d974e2aacbe24e185a4041be6456d1a6",
+      "sha256": "89d9b5faafaaa38fc403eeba7a494d07d974e2aacbe24e185a4041be6456d1a6"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We give an alternative to the anonymous proof of exponent monotonicity (Theorem 2.1, November 2026) for Conjecture 9, equation (48), in Section 4 of Bunth, Pitrik, Titkos and Virosztek (arXiv:2501.08066v3). Our finite-exponent argument reduces a phase-averaged sine integral to at most n(n−1)/2 observables for an n-point spectrum. We show that n−1 observables are necessary for 0<p<2 at target exponent 4, and that two are necessary and sufficient for every finite 0<p<q when n=3. These give partial answers to the anonymous manuscript's minimum-generator question. A Lean theorem gives the finite-order inclusion for algebraic tensor costs.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 3,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "ce1e707a1a9f943e921e27e2ea055dcc834d8f20",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/ce1e707a1a9f943e921e27e2ea055dcc834d8f20/D5/S3/Quantum/QuantumChannels/CostConeMonotonicity/Monotonicity.lean#L605"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 79472,
+      "sha256": "2a9012b4dc5f296c55027ef32db47ea3c5d39fe96cad3827ec5e9deccf49f57f",
+      "url": "/api/v1/collected-papers/bunth-pitrik-titkos-virosztek-2025-cost-cone-monotonicity/files/pdf?version=3"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-04T13:01:09.314141614Z",
+    "record": "bunth-pitrik-titkos-virosztek-2025-cost-cone-monotonicity",
+    "repository_name": "10.5281-zenodo.24768015-generator-counts-for-bunth-pitrik-titkos-and-virosztek-s-cost-cone",
+    "source": {
+      "bytes": 8560,
+      "sha256": "89d9b5faafaaa38fc403eeba7a494d07d974e2aacbe24e185a4041be6456d1a6",
+      "url": "/api/v1/collected-papers/bunth-pitrik-titkos-virosztek-2025-cost-cone-monotonicity/files/source?version=3"
+    },
+    "title": "Generator counts for Bunth, Pitrik, Titkos and Virosztek's cost-cone conjecture: beyond the anonymous proof",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-04T13:01:09.314141614Z",
+        "revision": "3",
+        "version": 3,
+        "version_label": null
+      }
+    ],
+    "work": "bunth-pitrik-titkos-virosztek-2025-cost-cone-monotonicity"
+  }
+}
